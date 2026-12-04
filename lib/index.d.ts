@@ -20,13 +20,14 @@ declare namespace QueryString {
         indices?: boolean | undefined;
         sort?: ((a: string, b: string) => number) | undefined;
         serializeDate?: ((d: Date) => string) | undefined;
-        format?: "RFC1738" | "RFC3986" | undefined;
+        format?: "RFC1738" | "RFC3986" | "WHATWG" | undefined;
         encodeValuesOnly?: boolean | undefined;
         addQueryPrefix?: boolean | undefined;
         charset?: "utf-8" | "iso-8859-1" | undefined;
         charsetSentinel?: boolean | undefined;
         allowEmptyArrays?: boolean | undefined;
         commaRoundTrip?: boolean | undefined;
+        depth?: number | undefined;
     }
 
     type IStringifyDynamicOptions<AllowDots extends BooleanOptional> = AllowDots extends true
@@ -59,6 +60,7 @@ declare namespace QueryString {
         duplicates?: "combine" | "first" | "last" | undefined;
         strictDepth?: boolean | undefined;
         throwOnLimitExceeded?: boolean | undefined;
+        strictMerge?: boolean | undefined;
     }
 
     type IParseDynamicOptions<AllowDots extends BooleanOptional> = AllowDots extends true
